@@ -3,3 +3,7 @@
 
 # Ignore Gradle build output directory
 build
+
+# Ingore IDEA project files
+.idea/
+*.iml

@@ -13,7 +13,6 @@ import utb.fai.soapservice.Repository.BookRepository;
  */
 @Service
 public class LibraryService {
-
     @Autowired
     private BookRepository bookRepository;
 
@@ -21,26 +20,36 @@ public class LibraryService {
     private AuthorRepository authorRepository;
 
     public AuthorPersistent getAuthor(long authorId) {
-        return null;
+        return authorRepository.findById(authorId).orElse(null);
     }
 
     public BookPersistent getBook(long bookId) {
-        return null;
+        return bookRepository.findById(bookId).orElse(null);
     }
 
     public BookPersistent createBook(BookPersistent book) {
-        return null;
+        return bookRepository.save(book);
     }
 
     public void deleteBook(long bookId) {
-        
+        bookRepository.deleteById(bookId);
     }
 
     public AuthorPersistent createAuthor(AuthorPersistent author) {
-        return null;
+        return authorRepository.save(author);
     }
 
-    public void deleteAuthor(long authorId) {   
+    public void deleteAuthor(long authorId) {
+        authorRepository.deleteById(authorId);
     }
 
+    public BookPersistent updateBook(long bookId, BookPersistent newBookData) {
+        BookPersistent existing = bookRepository.findById(bookId).orElse(null);
+        if (existing == null) {
+            return null;
+        }
+        existing.setTitle(newBookData.getTitle());
+        existing.setAuthor(newBookData.getAuthor());
+        return bookRepository.save(existing);
+    }
 }
